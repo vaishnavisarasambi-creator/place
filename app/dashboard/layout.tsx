@@ -8,11 +8,17 @@ import {
   ClipboardList,
   BookOpen,
   User,
+  Sparkles,
+  History,
+  FileText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/dashboard/analyze", icon: Sparkles, label: "Analyze JD" },
+  { href: "/dashboard/results", icon: FileText, label: "Results" },
+  { href: "/dashboard/history", icon: History, label: "History" },
   { href: "/dashboard/practice", icon: Code2, label: "Practice" },
   { href: "/dashboard/assessments", icon: ClipboardList, label: "Assessments" },
   { href: "/dashboard/resources", icon: BookOpen, label: "Resources" },
@@ -89,7 +95,7 @@ export default function DashboardLayout({
         {/* Header */}
         <header className="sticky top-0 z-30 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/60 px-8 flex items-center justify-between">
           <h2 className="text-xl font-semibold text-slate-900">
-            {navItems.find((item) => item.href === pathname)?.label ||
+            {navItems.find((item) => pathname.startsWith(item.href))?.label ||
               "Dashboard"}
           </h2>
           <div className="flex items-center gap-4">
